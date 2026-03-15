@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projection Mapper</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: monospace;
+      overflow: hidden;
+    }
+    #ui {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    #ui button, #ui select {
+      pointer-events: all;
+      background: rgba(0,0,0,0.75);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    #ui button:hover { border-color: rgba(255,255,255,0.8); }
+    #ui button.active { border-color: #0ff; color: #0ff; }
+    #help {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      pointer-events: none;
+      line-height: 1.8;
+    }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <button id="btn-calibrate">Calibration Mode</button>
+    <button id="btn-reset">Reset Surface</button>
+    <select id="scene-select">
+      <option value="waves">Scene: Waves</option>
+      <option value="particles">Scene: Particles</option>
+      <option value="grid">Scene: Grid Pulse</option>
+      <option value="fire">Scene: Fire</option>
+    </select>
+    <button id="btn-fullscreen">Fullscreen</button>
+  </div>
+  <div id="help">
+    <span id="help-text"></span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="src/homography.js"></script>
+  <script src="src/surface.js"></script>
+  <script src="scenes/waves.js"></script>
+  <script src="scenes/particles.js"></script>
+  <script src="scenes/grid.js"></script>
+  <script src="scenes/fire.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
